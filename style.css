@@ -1,0 +1,456 @@
+/* ── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #add2f7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+  color: #1a2a3a;
+}
+
+/* ── Global Header & Footer ───────────────────────────── */
+.site-header {
+  width: 100%;
+  background: #0a1628;
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.site-header .logo {
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+}
+
+.site-nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.site-nav a:hover {
+  color: #add2f7;
+}
+
+.site-footer {
+  width: 100%;
+  background: #0a1628;
+  color: #7a9bb5;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+  margin-top: auto;
+}
+
+/* ── App Wrapper ──────────────────────────────────────── */
+.wrapper {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 2rem 1rem;
+}
+
+/* ── Header ───────────────────────────────────────────── */
+.app-header {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.app-header h1 {
+  font-size: 26px;
+  font-weight: 600;
+  color: #0a1628;
+  letter-spacing: -0.5px;
+}
+
+.app-sub {
+  font-size: 13px;
+  color: #7a9bb5;
+  margin-top: 2px;
+}
+
+/* ── Balance Card ─────────────────────────────────────── */
+.balance-card {
+  background: #0f1923;
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.balance-card::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.balance-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 8px;
+}
+
+.balance-amount {
+  font-family: 'DM Mono', monospace;
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  color: #ffffff;
+  transition: color 0.3s;
+}
+
+.balance-amount.positive { color: #4ade80; }
+.balance-amount.negative { color: #f87171; }
+
+/* ── Stats Grid ───────────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid #dde6ef;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7a9bb5;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot-green { background: #4ade80; }
+.dot-red   { background: #f87171; }
+
+.stat-amount {
+  font-family: 'DM Mono', monospace;
+  font-size: 20px;
+  font-weight: 500;
+  color: #0a1628;
+}
+
+/* ── Form Card ────────────────────────────────────────── */
+.form-card {
+  background: #ffffff;
+  border: 1px solid #dde6ef;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.form-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #7a9bb5;
+  margin-bottom: 14px;
+}
+
+/* Type Toggle */
+.type-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.type-btn {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #dde6ef;
+  background: #f5f8fb;
+  color: #7a9bb5;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.type-btn:hover {
+  border-color: #a0b8cc;
+  color: #0a1628;
+}
+
+.type-btn.active-income {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: #4ade80;
+  color: #16a34a;
+}
+
+.type-btn.active-expense {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: #f87171;
+  color: #dc2626;
+}
+
+/* Inputs */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #7a9bb5;
+}
+
+.form-group input {
+  background: #f5f8fb;
+  border: 1px solid #dde6ef;
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  color: #0a1628;
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.form-group input:focus {
+  border-color: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.12);
+}
+
+.form-group input.amount-income { color: #16a34a; }
+.form-group input.amount-expense { color: #dc2626; }
+
+/* Error */
+.error-msg {
+  font-size: 12px;
+  color: #dc2626;
+  min-height: 18px;
+  margin-bottom: 6px;
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background: #0f1923;
+  color: #4ade80;
+  border: 1px solid #4ade80;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: background 0.18s;
+}
+
+.submit-btn:hover {
+  background: rgba(74, 222, 128, 0.1);
+}
+
+.submit-btn.expense-mode {
+  color: #f87171;
+  border-color: #f87171;
+}
+
+.submit-btn.expense-mode:hover {
+  background: rgba(248, 113, 113, 0.1);
+}
+
+/* ── Transaction List ─────────────────────────────────── */
+.list-card {
+  background: #ffffff;
+  border: 1px solid #dde6ef;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.list-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #7a9bb5;
+}
+
+.list-count {
+  font-size: 12px;
+  color: #7a9bb5;
+  background: #f5f8fb;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid #dde6ef;
+}
+
+#transaction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 14px;
+  color: #a0b8cc;
+}
+
+/* Transaction Item */
+.txn-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f5f8fb;
+  border-radius: 10px;
+  border-left: 3px solid transparent;
+  animation: slide-in 0.2s ease-out;
+  transition: background 0.15s;
+}
+
+.txn-item:hover {
+  background: #eef2f7;
+}
+
+.txn-item:hover .del-btn {
+  opacity: 1;
+}
+
+.txn-item.income  { border-left-color: #4ade80; }
+.txn-item.expense { border-left-color: #f87171; }
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Icon circle */
+.txn-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.txn-icon.income  { background: rgba(74, 222, 128, 0.12); }
+.txn-icon.expense { background: rgba(248, 113, 113, 0.12); }
+
+/* Info */
+.txn-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.txn-desc {
+  font-size: 14px;
+  font-weight: 500;
+  color: #0a1628;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.txn-time {
+  font-size: 11px;
+  color: #a0b8cc;
+  margin-top: 2px;
+}
+
+/* Amount */
+.txn-amount {
+  font-family: 'DM Mono', monospace;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.txn-amount.income  { color: #16a34a; }
+.txn-amount.expense { color: #dc2626; }
+
+/* Delete Button */
+.del-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  color: #f87171;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-family: monospace;
+  line-height: 1;
+}
+
+.del-btn:hover {
+  background: rgba(248, 113, 113, 0.22);
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 400px) {
+  .balance-amount { font-size: 32px; }
+  .stat-amount    { font-size: 17px; }
+}
